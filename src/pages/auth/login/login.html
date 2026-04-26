@@ -1,37 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Food Store</title>
+    <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
-    <h1> Login</h1>
+    <div class="container">
+        <div class="login-form">
+            <h1>Food Store</h1>
+            <p class="login-instructions"><b>Ingrese su email y contraseña para iniciar sesión</b></p>
+            <p class="error-message" role="alert"></p>
 
-    <form id="form">
+            <form id="form">
+                <input type="email" id="email" name="email" autocomplete="off" placeholder="Email" required>
+                <input type="password" id="password" name="password" autocomplete="off" placeholder="Contraseña" required>
 
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="off" placeholder="example@example.com">
+                <button type="submit">Ingresar</button>
+
+                <p class="registro">¿No tenés una cuenta? <a href="../registro/registro.html">Regístrate acá</a></p>
+            </form>
         </div>
-        <div>
-            <label for="password">password</label>
-            <input type="password" id="password" name="password" autocomplete="off" placeholder="********">
-        </div>
-        <div>
-            <label for="rol">Rol</label>
-            <select name="rol" id="rol">
-                <option value="">Seleccione un rol</option>
-                <option value="client">Cliente</option>
-                <option value="admin">Admin</option>
-            </select>
-        </div>
-
-        <button type="submit">Ingresar</button>
-
-    </form>
+    </div>
 
     <script type="module" src="./login.ts"></script>
 </body>

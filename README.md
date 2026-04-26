@@ -1,83 +1,102 @@
-# Proyecto: Protección de Rutas (Educativo)
+# 🍕 Food Store
 
-## ✍️ Descripción
+## Descripción
 
-Este es un proyecto de demostración creado con fines educativos para ilustrar un mecanismo básico de protección de rutas en el lado del cliente (frontend) utilizando **Vite** y **TypeScript**.
+Food Store es una aplicación frontend de comercio electrónico de comidas desarrollada como parte del primer parcial de Programación III. Permite a los usuarios explorar un catálogo de productos, buscar y filtrar por categoría, y gestionar un carrito de compras con persistencia en `localStorage`.
 
-El objetivo es mostrar cómo se puede restringir el acceso a ciertas páginas según el rol de un usuario (por ejemplo, `ADMIN` o `CLIENT`).
+El proyecto fue desarrollado utilizando **HTML5**, **CSS3**, **TypeScript** y **Vite** como bundler, sin el uso de frameworks externos.
+
+### Funcionalidades principales
+
+- Autenticación de usuarios con roles (cliente / administrador)
+- Catálogo de productos renderizado dinámicamente
+- Búsqueda de productos por nombre en tiempo real
+- Filtrado de productos por categoría
+- Carrito de compras con persistencia en `localStorage`
+- Visualización de nombre, precio, cantidad e imagen por producto
+- Cálculo automático del subtotal y total
+- Controles para incrementar, decrementar y eliminar productos del carrito
+- Mensaje de bienvenida con nombre de usuario y botón de cierre de sesión
+- Panel de administración visible solo para usuarios con rol `admin`
 
 ---
 
-## ⚠️ ¡Importante! Nivel de Seguridad
+## 🚀 Instrucciones para ejecutarlo
 
-La protección de rutas implementada en este proyecto **NO ES SEGURA** y no debe utilizarse en un entorno de producción.
+### Requisitos previos
 
-- **Razón**: La lógica de autenticación se basa en datos guardados en `localStorage` en el navegador del usuario.
-- **Riesgo**: Cualquier usuario con conocimientos técnicos básicos puede abrir las herramientas de desarrollador del navegador para inspeccionar, modificar o eliminar los datos de `localStorage`, obteniendo así acceso no autorizado a rutas protegidas.
+- [Node.js](https://nodejs.org/) instalado
+- [pnpm](https://pnpm.io/) instalado globalmente
 
-Este enfoque es útil únicamente para fines de aprendizaje y para prototipos de bajo riesgo. La seguridad real debe implementarse en el **backend**.
-
----
-
-## 🚀 Instalación y Uso
-
-Se recomienda usar `pnpm` como gestor de paquetes para mayor eficiencia en el manejo de dependencias.
-
-### 1. Instalar pnpm
-
-Si no tienes `pnpm` instalado, puedes hacerlo fácilmente a través de `npm` (que viene con Node.js) ejecutando el siguiente comando en tu terminal:
+Si no tenés pnpm instalado, ejecutá:
 
 ```bash
 npm install -g pnpm
 ```
 
-### 2. Instalar Dependencias del Proyecto
+### Pasos
 
-Una vez en la carpeta raíz del proyecto, instala las dependencias necesarias con `pnpm`:
+1. **Clonar o descomprimir el proyecto**
 
-```bash
-pnpm install
-```
+   Si lo recibiste como `.zip`, descomprimilo en una carpeta local.
 
-### 3. Ejecutar el Proyecto
+2. **Instalar dependencias**
 
-Para iniciar el servidor de desarrollo de Vite, ejecuta:
+   ```bash
+   pnpm install
+   ```
 
-```bash
-pnpm dev
-```
+3. **Levantar el servidor de desarrollo**
 
-La aplicación estará disponible en la URL que aparezca en la terminal (generalmente `http://localhost:5173`).
+   ```bash
+   pnpm dev
+   ```
+
+4. **Abrir en el navegador**
+
+   El servidor estará disponible en:
+
+   ```
+   http://localhost:5173
+   ```
+
+### Usuarios de prueba
+
+Los usuarios se registran desde la pantalla de registro. Asegurate de tener al menos un usuario creado con rol `client` para acceder al catálogo.
 
 ---
 
-## ⚙️ ¿Cómo Funciona la Protección de Rutas?
+## 📁 Estructura del proyecto
 
-El mecanismo es simple y se gestiona desde el código TypeScript en la carpeta `src/utils`:
-
-1.  **Inicio de Sesión**: Cuando un usuario se "loguea", su información (incluido su rol) se guarda como un string JSON en `localStorage`.
-2.  **Carga de Página Protegida**: Cada vez que se intenta cargar una página protegida (ej. la página de Administrador), se ejecuta un script de verificación (`checkAuhtUser` en `src/utils/auth.ts`).
-3.  **Verificación**: El script comprueba:
-    - Si existe un usuario en `localStorage`. Si no, redirige al login.
-    - Si el rol del usuario guardado coincide con el rol requerido para acceder a esa página. Si no coincide, lo redirige a una página de acceso denegado o a su "home" correspondiente.
-4.  **Cierre de Sesión (Logout)**: Al cerrar sesión, la información del usuario se elimina de `localStorage`.
+```
+src/
+├── data/
+│   └── data.ts           ← productos y categorías
+├── pages/
+│   └── store/
+│       ├── home/
+│       │   ├── home.html ← catálogo de productos
+│       │   ├── home.ts   ← lógica: render, búsqueda, filtros, carrito
+│       │   └── home.css
+│       └── cart/
+│           ├── cart.html ← vista del carrito
+│           ├── cart.ts   ← lógica: render, cantidades, total
+│           └── cart.css
+├── types/
+│   ├── product.ts        ← interfaces Product y CartItem
+│   └── category.ts       ← interface ICategory
+└── utils/
+    ├── auth.ts           ← autenticación y protección de rutas
+    ├── localStorage.ts   ← gestión de datos en localStorage
+    ├── navigate.ts       ← navegación
+    └── user.ts           ← mostrar usuario y logout
+```
 
 ---
 
-## 📁 Estructura del Proyecto
+## 🛠️ Tecnologías utilizadas
 
-```
-/
-├── src/
-│   ├── pages/                # Contiene las páginas de la aplicación
-│   │   ├── admin/            # Páginas solo para administradores
-│   │   ├── auth/             # Páginas de autenticación (login, registro)
-│   │   └── client/           # Páginas solo para clientes
-│   ├── types/                # Define las interfaces y tipos (IUser, Rol)
-│   └── utils/                # Lógica reutilizable
-│       ├── auth.ts           # Función principal de verificación de rol y sesión
-│       ├── localStorage.ts   # Funciones para leer/escribir en localStorage
-│       └── navigate.ts       # Función para redirigir al usuario
-├── package.json              # Dependencias y scripts
-└── README.md                 # Este archivo
-```
+- HTML5
+- CSS3
+- TypeScript
+- Vite

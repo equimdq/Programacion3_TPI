@@ -5,10 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="registro.css">
 </head>
 
 <body>
-    <h1>Hola desde el registro</h1>
-</body>
+    <h1>Registro</h1>
+        <p class="registro-instructions"><b>Ingrese su email y contraseña para registrarse</b></p>
 
+<form id="form">
+    <input type="email" id="email" name="email" placeholder="Email" required />
+    <input type="password" id="password" name="password" placeholder="Contraseña" required />
+    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Vuelva a ingresar la contraseña" required />
+    <button type="submit">Registrarse</button>
+</form>
+    <script type="module" src="./registro.ts"></script>
+</body>
 </html>

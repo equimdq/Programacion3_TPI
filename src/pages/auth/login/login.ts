@@ -1,30 +1,65 @@
+import { getUsers, saveUser } from "../../../utils/localStorage";
 import type { IUser } from "../../../types/IUser";
-import type { Rol } from "../../../types/Rol";
 import { navigate } from "../../../utils/navigate";
 
-const form = document.getElementById("form") as HTMLFormElement;
+// Se obtienen los elementos del formulario y los campos de email y password
+const formulario = document.getElementById("form") as HTMLFormElement | null;
 const inputEmail = document.getElementById("email") as HTMLInputElement;
-//const inputPassword = document.getElementById("password") as HTMLInputElement;
-const selectRol = document.getElementById("rol") as HTMLSelectElement;
+const inputPassword = document.getElementById("password") as HTMLInputElement;
+const errorMessage = document.querySelector(".error-message") as HTMLParagraphElement | null;
 
-form.addEventListener("submit", (e: SubmitEvent) => {
+const clearError = () => {
+  if (errorMessage) {
+    errorMessage.textContent = "";
+    errorMessage.style.display = "none";
+  }
+};
+
+const setError = (message: string) => {
+  if (errorMessage) {
+    errorMessage.textContent = message;
+    errorMessage.style.display = "block";
+  } else {
+    alert(message);
+  }
+};
+
+inputEmail?.addEventListener("input", clearError);
+inputPassword?.addEventListener("input", clearError);
+
+formulario?.addEventListener("submit", (e: SubmitEvent) => {
   e.preventDefault();
-  const valueEmail = inputEmail.value;
-  //const valuePassword = inputPassword.value;
-  const valueRol = selectRol.value as Rol;
 
-  if (valueRol === "admin") {
-    navigate("/src/pages/admin/home/home.html");
-  } else if (valueRol === "client") {
-    navigate("/src/pages/client/home/home.html");
+  const email = inputEmail.value.trim().toLowerCase();
+  const password = inputPassword.value;
+
+  if (!email || !password) {
+    setError("Completa todos los campos");
+    return;
   }
 
-  const user: IUser = {
-    email: valueEmail,
-    role: valueRol,
+  const usuarios: IUser[] = getUsers() || [];
+
+  const usuarioEncontrado = usuarios.find(
+    (u) => u.email === email && u.password === password
+  );
+
+  if (!usuarioEncontrado) {
+    setError("Credenciales incorrectas");
+    return;
+  }
+
+  const usuarioSesion: IUser = {
+    ...usuarioEncontrado,
     loggedIn: true,
   };
 
-  const parseUser = JSON.stringify(user);
-  localStorage.setItem("userData", parseUser);
+  console.log("Usuarios:", usuarios);
+  console.log("Email ingresado:", email);
+
+  saveUser(usuarioSesion);
+
+  localStorage.getItem("user")
+
+  navigate("../../store/home/home.html");
 });

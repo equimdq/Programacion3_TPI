@@ -1,4 +1,4 @@
-import { checkAuhtUser, logout } from "../../../utils/auth";
+import { checkAuthUser, logout } from "../../../utils/auth";
 
 const buttonLogout = document.getElementById(
   "logoutButton"
@@ -10,10 +10,10 @@ buttonLogout?.addEventListener("click", () => {
 
 const initPage = () => {
   console.log("inicio de pagina");
-  checkAuhtUser(
-    "/src/pages/auth/login/login.html",
-    "/src/pages/client/home/home.html",
-    "admin"
+  checkAuthUser(
+    "/src/pages/auth/login/login.html", // si no hay usuario, redirige a login
+    "/src/pages/client/home/home.html", // si el usuario no tiene el rol necesario, redirige a home de client
+    "admin" // rol necesario para acceder a esta página
   );
 };
 initPage();

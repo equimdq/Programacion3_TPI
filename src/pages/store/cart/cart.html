@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+    <link rel="stylesheet" href="./cart.css">
+</head>
+<body>
+    <header>
+        <div class="bienvenida-bar">
+            <span id="user-info"></span>
+        </div>
+        <div class="header-top">
+            <img src="/assets/logo-comida.png" alt="Logo" class="logo">
+            <h1>Food Store</h1>
+        </div>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="/src/pages/store/home/home.html">Inicio</a></li>
+                <li><a href="/src/pages/store/home/home.html">Mis Pedidos</a></li>
+                
+                <li class="nav-actions">
+                    <li><a href="/src/pages/store/home/home.html">Catálogo</a></li>
+                    <a id="btn-carrito" href="/src/pages/store/cart/cart.html">Carrito <span id="contador-carrito">0</span></a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        <section class="carrito-layout">
+            <div class="carrito-lista">
+                <h2>Productos en tu carrito</h2>
+            <div id="carrito-items"></div>
+        </div>
+        <div class="carrito-resumen">
+                <h2>Resumen</h2>
+            <div class="resumen-linea">
+                <span>Subtotal</span>
+                <span id="carrito-subtotal"></span>
+            </div>
+            <div class="resumen-linea total">
+                <span>Total</span>
+                <span id="carrito-total"></span>
+            </div>
+            <button id="btn-finalizar">Finalizar compra</button>
+            <p class="checkout-aviso">El checkout no está disponible en esta versión.</p>
+            <button id="btn-vaciar">Vaciar carrito</button>
+        </div>
+        </section>
+    </main>
+    <hr>
+    <footer>
+        <p>Food Store - contacto@foodstore.com</p>
+        <p>&copy; 2026 Food Store. Todos los derechos reservados.</p>
+    </footer>
+    <script type="module" src="./cart.ts"></script>
+</body>
+</html>

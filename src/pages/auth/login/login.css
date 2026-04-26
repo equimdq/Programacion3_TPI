@@ -1,0 +1,140 @@
+:root {
+    --color-primario: #ff6347;
+    --color-fondo: #f0f0f0;
+    --color-texto: #333;
+    --color-blanco: #fff;
+    --color-borde: #ddd;
+    --color-focus: #ff4500;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-fondo);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-form h1 {
+    color: var(--color-primario);
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.login-form h2 {
+    color: var(--color-texto);
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.login-form .login-instructions {
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+form#form {
+    width: 100%;
+    background-color: var(--color-blanco);
+    padding: 36px;
+    border-radius: 16px;
+    box-shadow: 0px 18px 36px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #999;
+}
+
+input:focus {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 6px rgba(255, 99, 71, 0.12);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--color-focus);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    display: none;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: #ffe5e5;
+    color: #b00020;
+    border: 1px solid #f5c2c2;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.registro {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+.registro a {
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: 600;
+}
