@@ -20,34 +20,34 @@
             <li><a href="/src/pages/store/home/home.html">Inicio</a></li>
             <li><a href="/src/pages/store/home/home.html">Mis Pedidos</a></li>
             <li id="panel-admin"><a href="/src/pages/admin/home/home.html">Panel admin</a></li>
-            <li class="nav-actions">
-                <a href="/src/pages/store/home/home.html">Catálogo</a>
-                <a id="btn-carrito" href="/src/pages/store/cart/cart.html">Carrito <span id="contador-carrito">0</span></a>
-            </li>
+            <li><a href="/src/pages/store/home/home.html">Catálogo</a></li>
+            <li class="nav-cart"><a id="btn-carrito" href="/src/pages/store/cart/cart.html">Carrito <span id="contador-carrito">0</span></a></li>
         </ul>
     </nav>
 </header>
 <hr>
-<aside>
-    <h2>Categorías</h2>
-    <ul id="categorias"></ul>
-</aside>
-<main>
-    <form>
-        <label for="buscarProducto"><strong>Buscar Productos</strong></label>
-        <input id="buscarProducto" type="text" placeholder="Ej: Hamburguesa"/>
-        <button type="submit">Buscar</button>
-    </form>
-    <section>
-        <h2>Todos los productos</h2>
-        <div id="productos"></div>
-    </section>
-    <section id="carrito-container" style="display: none;">
-        <h2>Tu carrito</h2>
-        <div id="carrito-items"></div>
-        <p id="carrito-total"></p>
-    </section>
-</main>
+<div class="page-layout">
+    <aside>
+        <h2>Categorías</h2>
+        <ul id="categorias"></ul>
+    </aside>
+    <main>
+        <form>
+            <label for="buscarProducto"><strong>Buscar Productos</strong></label>
+            <input id="buscarProducto" type="text" placeholder="Ej: Hamburguesa"/>
+            <button type="submit">Buscar</button>
+        </form>
+        <section>
+            <h2 id="titulo-productos">Todos los productos</h2>
+            <div id="productos"></div>
+        </section>
+        <section id="carrito-container" style="display: none;">
+            <h2>Tu carrito</h2>
+            <div id="carrito-items"></div>
+            <p id="carrito-total"></p>
+        </section>
+    </main>
+</div>
 <hr>
 <footer>
     <p>Food Store - contacto@foodstore.com</p>

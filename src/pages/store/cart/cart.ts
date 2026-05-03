@@ -7,38 +7,53 @@ import { checkAuthUser } from "../../../utils/auth";
 
 export function obtenerCarrito(): CartItem[] {
     try {
+    // Leemos el carrito guardado en localStorage para mantenerlo entre paginas.
     const data = localStorage.getItem("cart");
     return data ? JSON.parse(data) : [];
     } catch (error) {
+    // Si localStorage tiene datos invalidos, devolvemos un carrito vacio para no romper la vista.
     console.error("Error al parsear el carrito:", error);
     return [];
     }
 }
 
 export function guardarCarrito(carrito: CartItem[]): void {
+    // Siempre guardamos el carrito completo como JSON, porque localStorage solo almacena strings.
     localStorage.setItem("cart", JSON.stringify(carrito));
 }
 
 // Calculos del carrito
 
 export function calcularTotal(carrito: CartItem[]): number {
+  // El total sale de sumar precio por cantidad de cada item.
   return carrito.reduce((total, item) => total + item.precio * item.quantity, 0);
 }
 
 export function obtenerCantidadTotal(carrito: CartItem[]): number {
+    // Cuenta unidades totales, no productos distintos.
     return carrito.reduce((total, item) => total + item.quantity, 0);
 }
 
 // Renderizado del carrito
 
 export function renderizarCarrito(items: CartItem[]): void {
-    const listaItems = document.querySelector("#carrito-items") as HTMLElement;
+    const listaItems = document.querySelector("#carrito-items");
+
+    if (!listaItems) {
+        // Si no existe el contenedor, no podemos pintar el carrito.
+        console.error("No se encontró carrito-items");
+        return;
+}
+
     const subtotalEl = document.getElementById("carrito-subtotal");
-    const totalElemento = document.querySelector("#carrito-total") as HTMLElement;
+    const totalElemento = document.querySelector("#carrito-total");
+
+    
 
     listaItems.innerHTML = "";
 
     if (items.length === 0) {
+    // Estado vacio: mostramos un mensaje y dejamos los totales en cero.
     listaItems.innerHTML = `
         <p>El carrito está vacío.</p>
         <a href="/src/pages/store/home/home.html" 
@@ -50,6 +65,7 @@ export function renderizarCarrito(items: CartItem[]): void {
     }
 
     items.forEach((item) => {
+    // Por cada producto creamos una fila con subtotal y controles de cantidad.
     const subtotal = item.precio * item.quantity;
     const div = document.createElement("div");
     div.classList.add("carrito-item");
@@ -69,6 +85,7 @@ export function renderizarCarrito(items: CartItem[]): void {
     listaItems.appendChild(div);
 });
 
+    // En esta version subtotal y total son iguales porque no hay impuestos ni envio.
     const total = calcularTotal(items);
     if (subtotalEl) subtotalEl.textContent = `$${total.toFixed(2)}`;
     if (totalElemento) totalElemento.textContent = `$${total.toFixed(2)}`;
@@ -78,6 +95,7 @@ export function renderizarCarrito(items: CartItem[]): void {
 
 export function eliminarDelCarrito(id: number): CartItem[] {
     const carrito = obtenerCarrito();
+    // Filtramos el item a eliminar y persistimos el resultado.
     const carritoActualizado = carrito.filter((item) => item.id !== id);
     guardarCarrito(carritoActualizado);
     return carritoActualizado;
@@ -89,8 +107,10 @@ export function actualizarCantidad(id: number, cambio: number): CartItem[] {
 
     if (!item) return carrito;
 
+    // cambio puede ser +1 o -1 segun el boton presionado.
     item.quantity += cambio;
 
+    // Si la cantidad llega a cero, el producto se quita del carrito.
     const carritoActualizado = carrito.filter((itemCarrito) => itemCarrito.quantity > 0);
     guardarCarrito(carritoActualizado);
     return carritoActualizado;
@@ -100,6 +120,7 @@ export function agregarAlCarrito(producto: Product): CartItem[] {
     const carrito = obtenerCarrito();
     const itemExistente = carrito.find((item) => item.id === producto.id);
 
+    // Si ya existe, sumamos una unidad; si no, creamos un nuevo item para el carrito.
     if (itemExistente) {
     itemExistente.quantity += 1;
     } else {
@@ -118,10 +139,11 @@ export function agregarAlCarrito(producto: Product): CartItem[] {
 }
 
 export function actualizarContadorCarrito(): void {
-    const contador = document.querySelector("#contador-carrito") as HTMLElement;
+    const contador = document.querySelector("#contador-carrito");
     if (!contador) return;
 
     const carrito = obtenerCarrito();
+    // El contador del header refleja la cantidad total de unidades en el carrito.
     const totalItems = carrito.reduce((acc, item) => acc + item.quantity, 0);
 
     contador.textContent = totalItems.toString();
@@ -130,6 +152,7 @@ export function actualizarContadorCarrito(): void {
 // Init principal
 
 function initCartPage(): void {
+    // Protegemos la pagina para que solo pueda entrar un usuario cliente.
     checkAuthUser(
     "/src/pages/auth/login/login.html",
     "/src/pages/admin/home/home.html",
@@ -152,17 +175,20 @@ function initCartPage(): void {
 
 // Vaciar carrito
     document.getElementById("btn-vaciar")?.addEventListener("click", () => {
+    // Al vaciar, borramos la persistencia y renderizamos el estado vacio.
     guardarCarrito([]);
     renderizarCarrito([]);
     actualizarContadorCarrito();
 });
 
-    const lista = listaItems as HTMLElement;
+    
 
     const carrito = obtenerCarrito();
+    // Pintamos el estado inicial con lo que haya guardado en localStorage.
     renderizarCarrito(carrito);
 
-    lista.addEventListener("click", (e) => {
+    // Delegamos los clicks en el contenedor, porque los items se crean dinamicamente.
+    listaItems.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
     const id = Number(target.dataset.id);
 

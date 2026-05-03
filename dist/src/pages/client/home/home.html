@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Store</title>
+  <link rel="stylesheet" crossorigin href="../../../../assets/clientHome-Dqe0tRvs.css">
+</head>
+
+<body>
+
+
+<header>
+        <div class="header-top">
+            <img src="../../../../assets/logo-comida-GiF0zhaO.png" alt="Logo" class="logo">
+            <h1>Food Store</h1>
+        </div>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html">Mis Pedidos</a></li>
+                <li><a href="admin.html">Panel admin</a></li>
+                <li class="nav-actions">
+                    <button id="btn-catalogo">Catálogo</button>
+                    <button id="btn-carrito"><a href="./pages/store/cart/cart.html">Carrito <span id="contador-carrito">0</span></a></button>
+                </li>
+            </ul>
+        </nav>
+</header>
+
+<hr>
+
+<aside>
+    <h2>Categorías</h2>
+    <ul id="categorias">
+        <li><a href="#">Hamburguesas</a></li>
+        <li><a href="#">Pizzas</a></li>
+        <li><a href="#">Bebidas</a></li>
+        <li><a href="#">Postres</a></li>
+        <li><a href="#">Empanadas</a></li>
+        <li><a href="#">Ensaladas</a></li>
+
+    </ul>
+    
+</aside>
+
+
+<main>
+
+    <form>
+        <label for="buscarProducto"><strong>Buscar Productos</strong></label>
+        <input id="buscarProducto" type="text" placeholder="Ej: Hamburguesa"/>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <section>
+        <h2>Productos Destacados</h2>
+        <div id="productos"></div>
+    </section>
+
+    <section id="carrito-container" style="display: none;">
+    <h2>Tu carrito</h2>
+    <div id="carrito-items"></div>
+    <p id="carrito-total"></p>
+    
+    </section>
+
+</main>
+
+<hr>
+
+<!-- Pie de página con información de contacto y derechos de autor -->
+
+<footer>
+    <p>Food Store - contacto@foodstore.com</p>
+    <p>&copy; 2026 Food Store. Todos los derechos reservados.</p>
+</footer>
+
+<script src="./js/data.js"></script>
+<script src="./js/main.js"></script>
+
+</body>
+</html>

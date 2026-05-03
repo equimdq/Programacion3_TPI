@@ -3,21 +3,42 @@ import { mostrarUsuario } from "../../../utils/user";
 import { PRODUCTS, getCategories } from "../../../data/data";
 import type { Product, CartItem } from "../../../types/product";
 
-// ── Variables de estado al nivel del módulo ──────────────────
+
 let categoriaSeleccionada: number | null = null;
 let textoBusqueda: string = "";
 
-// ── Render de Productos ──────────────────────────────────────
-function renderProductos(productos: Product[]): void {
-  const contenedor = document.getElementById("productos") as HTMLElement | null;
-  if (!contenedor) return;
+function actualizarTituloProductos(): void {
+  const titulo = document.getElementById("titulo-productos");
+  if (!titulo) return;
 
-  if (productos.length === 0) {
-    contenedor.innerHTML = "<p>No se encontraron productos.</p>";
+  if (categoriaSeleccionada === null) {
+    titulo.textContent = "Todos los productos";
     return;
   }
-  // Renderizamos los productos disponibles, 
-  // asegurando que el precio se muestre con decimales incluso cuando el carrito esta vacio
+
+  const categoria = getCategories().find((c) => c.id === categoriaSeleccionada);
+  titulo.textContent = categoria ? `Categoria: ${categoria.nombre}` : "Productos";
+}
+
+/* Render de productos
+
+1) recibe productos
+2) genera HTML dinámicamente
+3) renderiza las tarjetas
+4) muestra disponibilidad
+5) agrega botones
+
+*/
+function renderProductos(productos: Product[]): void {
+  const contenedor = document.getElementById("productos");
+  if (!contenedor) return;
+
+  if (productos.length === 0) { 
+    contenedor.innerHTML = "<p>No se encontraron productos.</p>"; // mostramos si el array está vacio
+    return;
+  }
+  // Construimos una tarjeta por producto. El data-id nos permite saber despues
+  // que producto se quiso agregar sin crear un listener para cada boton.
   contenedor.innerHTML = productos.map((p) => `
     <div class="product-card">
       <img src="../../../../assets/${p.imagen}" alt="${p.nombre}" />
@@ -35,9 +56,11 @@ function renderProductos(productos: Product[]): void {
 
 function obtenerCarrito(): CartItem[] {
   try {
+    // El carrito se persiste en localStorage para conservarlo al cambiar de pagina.
     const data = localStorage.getItem("cart");
     return data ? (JSON.parse(data) as CartItem[]) : [];
   } catch (error) {
+    // Si el JSON guardado esta corrupto, evitamos romper la pagina y arrancamos vacio.
     console.error("Error al leer el carrito:", error);
     return [];
   }
@@ -48,12 +71,16 @@ function guardarCarrito(carrito: CartItem[]): void {
 }
 
 function agregarProductoAlCarrito(idProducto: number): void {
+
+  // Validamos que el producto exista, no este eliminado y pueda comprarse.
   const producto = PRODUCTS.find((p) => p.id === idProducto && !p.eliminado && p.disponible);
   if (!producto) return;
 
   const carrito = obtenerCarrito();
   const itemExistente = carrito.find((item) => item.id === producto.id);
 
+  // Si el producto ya estaba en el carrito, solo aumentamos su cantidad.
+  // Si no estaba, agregamos un nuevo item con la informacion necesaria para el carrito.
   if (itemExistente) {
     itemExistente.quantity += 1;
   } else {
@@ -71,11 +98,13 @@ function agregarProductoAlCarrito(idProducto: number): void {
 }
 
 function initAgregarAlCarrito(): void {
-  const contenedor = document.getElementById("productos") as HTMLElement | null;
+  const contenedor = document.getElementById("productos");
   if (!contenedor) return;
 
+  // Usamos delegacion de eventos porque las tarjetas se vuelven a renderizar
+  // cuando cambian los filtros, y asi el listener sigue funcionando.
   contenedor.addEventListener("click", (e) => {
-    const target = e.target as HTMLElement;
+    const target = e.target as HTMLElement; // Tratar target como HTML nos permite habilitar closest.
     const botonAgregar = target.closest(".btn-agregar") as HTMLButtonElement | null;
     if (!botonAgregar) return;
 
@@ -92,9 +121,11 @@ function initAgregarAlCarrito(): void {
   });
 }
 
-// ── Filtros ──────────────────────────────────────────────────
+// Filtros
 function aplicarFiltros(): void {
+  // Primero quitamos productos eliminados y luego aplicamos los filtros activos.
   let resultado = PRODUCTS.filter((p) => !p.eliminado);
+  actualizarTituloProductos();
 
   if (categoriaSeleccionada !== null) {
     resultado = resultado.filter((p) =>
@@ -111,9 +142,9 @@ function aplicarFiltros(): void {
   renderProductos(resultado);
 }
 
-// ── Render de Categorías ─────────────────────────────────────
+// Render de categorias
 function renderCategorias(): void {
-  const lista = document.getElementById("categorias") as HTMLElement | null;
+  const lista = document.getElementById("categorias");
   if (!lista) return;
 
   const categorias = getCategories();
@@ -125,6 +156,8 @@ function renderCategorias(): void {
     lista.appendChild(li);
   });
 
+  // Al elegir una categoria, actualizamos el estado y volvemos a renderizar
+  // la lista de productos con los filtros actuales.
   lista.addEventListener("click", (e) => {
     e.preventDefault();
     const target = e.target as HTMLElement;
@@ -136,28 +169,31 @@ function renderCategorias(): void {
   });
 }
 
-// ── Búsqueda ─────────────────────────────────────────────────
+// Busqueda
 function initBusqueda(): void {
   const input = document.getElementById("buscarProducto") as HTMLInputElement;
   const form = input?.closest("form");
 
+  // Cada cambio en el input actualiza el texto de busqueda y recalcula productos.
   input?.addEventListener("input", () => {
     textoBusqueda = input.value;
     aplicarFiltros();
   });
 
+  // Evitamos que el form recargue la pagina al presionar Enter.
   form?.addEventListener("submit", (e: Event) => {
     e.preventDefault();
   });
 }
 
-// ── Contador del carrito ─────────────────────────────────────
+// Contador del carrito
 function actualizarContadorCarritoHome(): void {
-  const contador = document.querySelector("#contador-carrito") as HTMLElement | null;
+  const contador = document.querySelector("#contador-carrito");
   if (!contador) return;
 
   try {
     const carrito = obtenerCarrito();
+    // Sumamos cantidades, no productos distintos: 2 unidades del mismo item cuentan como 2.
     const totalItems = carrito.reduce((acc, item) => acc + item.quantity, 0);
     contador.textContent = totalItems.toString();
   } catch (error) {
@@ -166,8 +202,9 @@ function actualizarContadorCarritoHome(): void {
   }
 }
 
-// ── Init ─────────────────────────────────────────────────────
+// Init
 const initPage = () => {
+  // Antes de mostrar la tienda, validamos que el usuario sea cliente.
   checkAuthUser(
     "/src/pages/auth/login/login.html",
     "/src/pages/admin/home/home.html",
@@ -175,13 +212,13 @@ const initPage = () => {
   );
 
   renderCategorias();
-  renderProductos(PRODUCTS.filter((p) => !p.eliminado));
+  aplicarFiltros();
   initAgregarAlCarrito();
   initBusqueda();
   mostrarUsuario();
   actualizarContadorCarritoHome();
 
-// Sacamos el botón de logout ya que lo pasó a manejar mostrarUsuario()
+// Sacamos el boton de logout ya que lo paso a manejar mostrarUsuario()
 
 /*  const buttonLogout = document.getElementById("logoutButton") as HTMLButtonElement | null;
   buttonLogout?.addEventListener("click", () => {
