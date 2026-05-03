@@ -23,7 +23,7 @@ function actualizarTituloProductos(): void {
 /* Render de productos
 
 1) recibe productos
-2) genera HTML dinámicamente
+2) genera HTML
 3) renderiza las tarjetas
 4) muestra disponibilidad
 5) agrega botones
