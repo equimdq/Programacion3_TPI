@@ -85,7 +85,7 @@ export function renderizarCarrito(items: CartItem[]): void {
     listaItems.appendChild(div);
 });
 
-    // En esta version subtotal y total son iguales porque no hay impuestos ni envio.
+    // En esta version subtotal y total son iguales porque no se considera el gasto de envio ni otros costos
     const total = calcularTotal(items);
     if (subtotalEl) subtotalEl.textContent = `$${total.toFixed(2)}`;
     if (totalElemento) totalElemento.textContent = `$${total.toFixed(2)}`;
